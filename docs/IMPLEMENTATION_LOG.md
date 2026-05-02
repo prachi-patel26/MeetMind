@@ -64,3 +64,14 @@
   WebM/Opus.
 - Added backend test coverage for browser-recorded `.webm` uploads.
 - Verified frontend lint, frontend build, backend tests, and Ruff after the workbench changes.
+
+## 2026-05-02 Workbench UX Pass
+
+- Replaced the always-visible local account panel with a one-time "Start demo" modal.
+- Added Record and History tabs to the local app.
+- Moved the recorder circle lower and gave the recording surface more vertical breathing room.
+- Added a History view with previous backend uploads, status chips, a three-dot classifier hover,
+  and a detailed meeting document panel.
+- Saved browser live-preview transcript metadata locally for new uploads so the document view has
+  useful notes before the backend transcription pipeline is connected.
+- Fixed API error rendering so validation responses no longer display as `[object Object]`.

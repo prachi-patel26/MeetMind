@@ -13,7 +13,7 @@ async function request(path, options = {}) {
     let detail = `Request failed with ${response.status}`;
     try {
       const body = await response.json();
-      detail = body.detail ?? detail;
+      detail = formatApiDetail(body.detail ?? detail);
     } catch {
       // Keep the generic error when the backend does not send JSON.
     }
@@ -22,6 +22,21 @@ async function request(path, options = {}) {
 
   if (response.status === 204) return null;
   return response.json();
+}
+
+function formatApiDetail(detail) {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        if (typeof item === "string") return item;
+        const location = Array.isArray(item.loc) ? item.loc.join(".") : "";
+        return [location, item.msg].filter(Boolean).join(": ");
+      })
+      .join("; ");
+  }
+  if (detail && typeof detail === "object") return JSON.stringify(detail);
+  return String(detail);
 }
 
 export async function getHealth() {
