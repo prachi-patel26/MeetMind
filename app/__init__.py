@@ -1,0 +1,2 @@
+"""MeetMind backend package."""
+
